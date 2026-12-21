@@ -40,6 +40,6 @@ renderFull(false);
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderFull(onlyKey){let now=today(),list=PLAN.filter(x=>x.date>=now&&(onlyKey?x.key:true));document.getElementById('fullPlan').innerHTML=list.map(x=>`<div class="dayrow"><div class="daydate">${fmt(x.date).toUpperCase()}</div><div class="daybody"><div class="daytitle">${escapeHtml(x.workout)}</div><div class="daymeta">${x.shift} · ${x.key?'KEY SESSION':'REST / RECOVERY'}</div></div>${x.key?`<input class="tick" type="checkbox" data-date="${x.date}" ${state.done[x.date]?'checked':''}>`:''}</div>`).join('');document.querySelectorAll('#fullPlan .tick').forEach(el=>el.addEventListener('change',e=>setDone(e.target.dataset.date,e.target.checked)));}
 document.getElementById('showAll').onclick=()=>renderFull(false);document.getElementById('showKey').onclick=()=>renderFull(true);
-if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if('serviceWorker' in navigator && location.protocol==='https:')navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
 render();
 </script></body></html>
